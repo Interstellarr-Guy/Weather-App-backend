@@ -1,25 +1,23 @@
-import express from "express";
-import axios from "axios";
-import cors from "cors";
-import dotenv from "dotenv";
-
-dotenv.config();
+const express = require("express");
+const axios = require("axios");
+const cors = require("cors");
+require("dotenv").config();
 
 const app = express();
-app.use(cors());   
+app.use(cors());
 
 app.get("/weather", async (req, res) => {
   try {
     const city = req.query.city;
 
     const response = await axios.get(
-      `https://api.weatherapi.com/v1/current.json`,
+      "https://api.weatherapi.com/v1/current.json",
       {
         params: {
           key: process.env.WEATHER_API_KEY,
           q: city,
-          aqi: "no"
-        }
+          aqi: "no",
+        },
       }
     );
 
@@ -31,4 +29,4 @@ app.get("/weather", async (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log("Server running"));
+app.listen(PORT, () => console.log("Server running on port", PORT));
